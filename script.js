@@ -2,7 +2,6 @@ const STORAGE_KEY = "fullmoon.pocketplanner.waterlog";
 const daysContainer = document.getElementById("daysContainer");
 const weekTotal = document.getElementById("weekTotal");
 const weekRange = document.getElementById("weekRange");
-const monthName = document.getElementById("monthName");
 const cupsCount = document.getElementById("cupsCount");
 
 const ML_PER_DROP = 250;
@@ -10,9 +9,14 @@ let weekOffset = 0;
 let totalDrops = 0;
 
 function getWaterData() {
-  const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
-  return stored?.data || {};
+    return stored?.data || {};
+  } catch (error) {
+    console.error("Error loading water data:", error);
+    return {};
+  }
 }
 
 function saveWaterData(data) {
@@ -45,8 +49,9 @@ function getWeekStart(date) {
 
 function updateTotals() {
   totalDrops = document.querySelectorAll(".drop.filled").length;
-  weekTotal.textContent = `${totalDrops * ML_PER_DROP} ml`;
-  cupsCount.textContent = `${totalDrops} cups`;
+
+  weekTotal.textContent = `${totalDrops * ML_PER_DROP} / 14,000 ml`;
+  cupsCount.textContent = `${totalDrops} / 56`;
 }
 
 function renderWeek() {
@@ -61,14 +66,25 @@ function renderWeek() {
   const end = new Date(start);
   end.setDate(start.getDate() + 6);
 
-  weekRange.textContent = `${start.getDate()} ${start.toLocaleString("default", { month: "short" })} - 
-     ${end.getDate()} ${end.toLocaleString("default", { month: "short" })}`;
+  const startMonth = start.toLocaleString("default", {
+    month: "short",
+  });
 
-  monthName.textContent = start.toLocaleString("default", { month: "long" });
+  const endMonth = end.toLocaleString("default", {
+    month: "short",
+  });
+
+  weekRange.textContent = `${startMonth} ${start.getDate()} – ${endMonth} ${end.getDate()}`;
 
   const weekKey = start.toISOString().split("T")[0]; // unique key
   const savedData = getWaterData();
-  const weekData = savedData[weekKey] || {};
+
+  // Initialize the current week's data if it doesn't exist
+  if (!savedData[weekKey]) {
+    savedData[weekKey] = {};
+  }
+
+  const weekData = savedData[weekKey];
 
   const dayNames = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 
@@ -169,10 +185,5 @@ document.getElementById("prevWeek").addEventListener("click", () => {
 
 document.getElementById("nextWeek").addEventListener("click", () => {
   weekOffset++;
-  renderWeek();
-});
-
-document.getElementById("monthName").addEventListener("click", () => {
-  weekOffset = 0; // reset to current week
   renderWeek();
 });
