@@ -51,6 +51,100 @@ body {
 }
 
 /* =========================
+   HEADER
+========================= */
+
+.tracker-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.water-icon {
+  width: 74px;
+  height: 74px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.water-icon svg {
+  width: 34px;
+  height: 34px;
+  color: var(--primary);
+}
+
+.title-left h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+/* =========================
+   SUMMARY CARD
+========================= */
+
+.summary-card {
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 18px 26px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-shrink: 0;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.summary svg {
+  width: 30px;
+  height: 30px;
+  color: var(--primary);
+}
+
+.summary strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.summary span {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.summary-divider {
+  width: 1px;
+  height: 60px;
+  background: var(--border);
+}
+
+/* =========================
    DATE CARD
 ========================= */
 
